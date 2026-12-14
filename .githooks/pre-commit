@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Controle vóór elke commit: geen geheimen. Inschakelen (eenmalig per clone): git config core.hooksPath .githooks
+if command -v gitleaks >/dev/null; then
+  gitleaks git --pre-commit --staged --redact --no-banner || { echo "gitleaks: mogelijk geheim gevonden, commit gestopt"; exit 1; }
+else
+  echo "let op: gitleaks niet geïnstalleerd; GitHub Actions controleert het na de push wel"
+fi
